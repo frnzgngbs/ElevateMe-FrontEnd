@@ -1,76 +1,82 @@
-# You should run this alongside the Backend project 
-`https://github.com/frnzgngbs/ElevateMe-Backend`
+# ElevateMe · Front end
 
-# Getting Started with Create React App
+The React app for **ElevateMe**, a design-thinking platform that turns a team's rough idea into a well-defined problem, ready to pitch.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Backend: [frnzgngbs/ElevateMe-Backend](https://github.com/frnzgngbs/ElevateMe-Backend). Run it alongside this app.
 
-## Available Scripts
+## The guided flow
 
-In the project directory, you can run:
+```mermaid
+flowchart LR
+    A[Venn diagram] --> B[Ranking] --> C[Five Whys] --> D[How Might We] --> E[Elevator pitch] --> F[Report]
+```
 
-### `npm start`
+Teams map two or three areas of interest in a Venn diagram, and AI drafts problem statements where they overlap. They rank the statements, dig into the strongest with Five Whys, find the root cause, reframe it as How Might We questions and end with an elevator pitch. Every step builds on the one before it, and the whole session can be reviewed as a report.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Screens
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Route | Screen |
+| --- | --- |
+| `/login`, `/register` | Sign in and sign up |
+| `/home` | Starting point after sign-in |
+| `/venn` | Two- or three-scope Venn diagram that generates problem statements |
+| `/rank` | Rank the generated problem statements |
+| `/five_whys` | Five Whys for the chosen statement, with regeneration and the likely root cause |
+| `/hmw` | How Might We questions for the root cause |
+| `/elevator` | The structured elevator pitch |
+| `/report` | A report of the whole session |
+| `/saved` | Saved problem statements |
+| `/room`, `/room/channel/` | Team rooms and their channels, with PDF submissions, comments and scores |
 
-### `npm install`
-Automatically installs necessary dependencies and modules for the project.
+Every screen except sign-in and sign-up is behind a protected route. The auth token is kept in `localStorage`, and a shared Axios instance sends it as `Authorization: Token <token>`.
 
-### `npm test`
+## Tech stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Layer | Tools |
+| --- | --- |
+| UI | React 18, Material UI 5, lucide-react |
+| Routing | React Router 6, with protected routes |
+| HTTP | Axios |
+| PDFs | react-pdf, for viewing submitted work |
+| Tooling | Create React App (react-scripts 5) |
 
-### `npm run build`
+## Run it locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+You need Node.js 18 or later, and the [backend](https://github.com/frnzgngbs/ElevateMe-Backend) running on port 8000.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+git clone https://github.com/frnzgngbs/ElevateMe-FrontEnd.git
+cd ElevateMe-FrontEnd
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Point the app at your local backend in `src/helpers/constant.js`:
 
-### `npm run eject`
+```js
+export const API_BASE_URL_DEV = 'http://localhost:8000';
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Then start it and open http://localhost:3000:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Scripts
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+| Command | What it does |
+| --- | --- |
+| `npm start` | Runs the dev server on port 3000 |
+| `npm run build` | Builds the production bundle into `build/` |
+| `npm test` | Runs the tests in watch mode |
 
-## Learn More
+## Project structure
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+src/
+├── pages/        one file per screen (Venn, Ranking, FiveWhys, HMW, Report, Saved, Roompage...)
+├── components/   shared UI, app bar, cards and popups
+├── hooks/        useAuth
+├── helpers/      Axios instance and API base URLs
+└── App.jsx       routes
+```
